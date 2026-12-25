@@ -2,6 +2,11 @@ name: Test Claude Messages API
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/test-claude-messages.yml'
 
 permissions:
   contents: read
