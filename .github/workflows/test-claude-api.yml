@@ -1,0 +1,62 @@
+
+name: Test Claude API connection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API configuration
+        shell: bash
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${AI_API_KEY:-}" ]; then
+            echo "::error::AI_API_KEY is missing"
+            exit 1
+          fi
+
+          if [ -z "${AI_BASE_URL:-}" ]; then
+            echo "::error::AI_BASE_URL is missing"
+            exit 1
+          fi
+
+          echo "Checking API models endpoint..."
+
+          curl --fail-with-body --silent --show-error \
+            --max-time 30 \
+            --header "Authorization: Bearer ${AI_API_KEY}" \
+            --header "Accept: application/json" \
+            "${AI_BASE_URL%/}/models" \
+            --output models.json
+
+          python - <<'PY'
+          import json
+
+          with open("models.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          models = data.get("data", data.get("models", []))
+
+          if not isinstance(models, list):
+              raise SystemExit("Unexpected API response format")
+
+          print("Available models:")
+          for model in models:
+              if isinstance(model, dict):
+                  name = model.get("id") or model.get("name")
+                  if name:
+                      print("-", name)
+
+          if not models:
+              print("No models found in the standard response.")
+          PY
+          
