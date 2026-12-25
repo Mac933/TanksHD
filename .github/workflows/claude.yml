@@ -1,6 +1,9 @@
 name: Claude Tankzors Agent
 
 on:
+  push:
+    paths:
+      - ".claude/TASK.md"
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -26,6 +29,7 @@ concurrency:
 jobs:
   claude:
     if: >-
+      github.event_name == 'push' ||
       github.event_name == 'workflow_dispatch' ||
       (
         github.event_name == 'issue_comment' &&
@@ -52,6 +56,10 @@ jobs:
           ANTHROPIC_DEFAULT_HAIKU_MODEL: claude-opus-5-5
           CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY: "1"
         with:
+          prompt: |
+            For push events, read the complete task from .claude/TASK.md and execute it.
+            For workflow_dispatch, use the supplied prompt input.
+            For issue_comment events, follow the @claude comment.
           show_full_output: true
           additional_permissions: |
             actions: write
