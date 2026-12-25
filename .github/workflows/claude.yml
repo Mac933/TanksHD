@@ -31,7 +31,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.AI_API_KEY }}
           ANTHROPIC_AUTH_TOKEN: ${{ secrets.AI_API_KEY }}
         with:
-          anthropic_api_key: ${{ secrets.AI_API_KEY }}
           claude_args: |
             --model claude-opus-5-5
             --max-turns 20
