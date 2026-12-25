@@ -9,12 +9,14 @@ permissions:
   pull-requests: write
   issues: write
   actions: read
-  id-token: write
+  checks: read
+  discussions: write
+  workflows: write
 
 jobs:
   claude:
     if: >-
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      github.event.comment.author_association == 'OWNER' &&
       github.event.sender.type != 'Bot' &&
       contains(github.event.comment.body, '@claude')
     runs-on: ubuntu-latest
@@ -22,7 +24,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
@@ -37,6 +39,12 @@ jobs:
           CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY: "1"
         with:
           show_full_output: true
+          additional_permissions: |
+            actions: read
+            checks: read
+            discussions: write
+            workflows: write
           claude_args: |
             --model claude-opus-5-5
-            --max-turns 20
+            --max-turns 50
+            --dangerously-skip-permissions
