@@ -31,11 +31,11 @@ public class InfoPanel extends Group {
         background.setSize(getWidth(), getHeight());
         background.setPosition(getX(), getY());
 
-        enemy = new Sprite(new Texture("texture/ui/enemy_icon.png"));
+        enemy = new Sprite(TextureLoader.loadTexture("texture/ui/enemy_icon.png"));
         enemy.setSize(getHeight() / 4 - padding, getHeight() / 4 - padding);
         enemy.setPosition(getX() + getWidth() - enemy.getWidth() - padding, getY() + getHeight() - enemy.getHeight() - padding / 2);
 
-        unity = new Sprite(new Texture("texture/ui/unity_icon.png"));
+        unity = new Sprite(TextureLoader.loadTexture("texture/ui/unity_icon.png"));
         unity.setSize(enemy.getWidth(), enemy.getHeight());
         unity.setPosition(enemy.getX(), enemy.getY() - enemy.getHeight() - padding);
 

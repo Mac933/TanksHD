@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.tanchiki.libgdx.model.tanks.TankUser;
 import com.tanchiki.libgdx.stage.GameStage;
+import com.tanchiki.libgdx.util.TextureLoader;
 
 public class Buttons extends Group {
     SpriteDrawable t, t1;
@@ -24,8 +25,8 @@ public class Buttons extends Group {
     float size = Gdx.graphics.getHeight() / 7.2f;
 
     public Buttons() {
-        Texture texture = new Texture("texture/ui/black/play.png");
-        Texture texture1 = new Texture("texture/ui/black/play_h.png");
+        Texture texture = TextureLoader.loadTexture("texture/ui/black/play.png");
+        Texture texture1 = TextureLoader.loadTexture("texture/ui/black/play_h.png");
 
         Sprite sp1 = new Sprite(texture);
         Sprite sp2 = new Sprite(texture1);

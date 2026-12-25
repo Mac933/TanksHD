@@ -7,9 +7,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.tanchiki.libgdx.util.FontLoader;
+import com.tanchiki.libgdx.util.TextureLoader;
 
 public class LoadingStage extends Stage {
-    private Texture intro = new Texture("texture/ui/intro_logo.png");
+    private Texture intro = TextureLoader.loadTexture("texture/ui/intro_logo.png");
     private Table viewRoot;
 
     public LoadingStage() {

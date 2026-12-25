@@ -12,6 +12,7 @@ import com.tanchiki.libgdx.stage.GameStage;
 import com.tanchiki.libgdx.stage.PanelStage;
 import com.tanchiki.libgdx.util.FontLoader;
 import com.tanchiki.libgdx.util.SavePreferences;
+import com.tanchiki.libgdx.util.TextureLoader;
 
 public class MissionCompleted {
     public static boolean isShow = false;
@@ -35,7 +36,7 @@ public class MissionCompleted {
                     PanelStage.getInstance().addToast(msg);
                     TextButton button = new TextButton((char) 514 + " Нажмите чтобы продолжить", new TextButton.TextButtonStyle(
                             null,
-                            new TextureRegionDrawable(new Texture("texture/ui/billet.png")),
+                            new TextureRegionDrawable(TextureLoader.loadTexture("texture/ui/billet.png")),
                             null,
                             FontLoader.f30));
                     button.setY(0);

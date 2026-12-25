@@ -34,7 +34,7 @@ public class MenuStage extends Stage {
         return menuStage;
     }
 
-    private Texture intro = new Texture("texture/ui/intro_logo.png");
+    private Texture intro = TextureLoader.loadTexture("texture/ui/intro_logo.png");
 
     private Table viewRoot;
 
@@ -71,7 +71,7 @@ public class MenuStage extends Stage {
         public Background() {
             setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
             setPosition(0, 0);
-            setBackground(new TextureRegionDrawable(new Texture("texture/ui/index.jpg")));
+            setBackground(new TextureRegionDrawable(TextureLoader.loadTexture("texture/ui/index.jpg")));
         }
     }
 
@@ -86,7 +86,7 @@ public class MenuStage extends Stage {
 
         public MenuButtons(Table root) {
             super(root);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(0, new LevelsMenu(root, this));
             put(3, new HelpView(root, this));
             put(2, new AboutView(root, this));
@@ -114,7 +114,7 @@ public class MenuStage extends Stage {
         public SettingsView(Table root, ViewTable parent) {
             super(root, parent);
             put(0, parent);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             label("Музыка");
             final VisSlider slider = new VisSlider(0, 1, 0.01f, false);
             slider.setValue(Settings.volumeMusic);
@@ -205,7 +205,7 @@ public class MenuStage extends Stage {
 
         public AboutView(Table root, ViewTable parent) {
             super(root, parent);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(0, parent);
             label("Tankzors Pro (c) 2020");
             label("Version 1.4 Alpha");
@@ -229,7 +229,7 @@ public class MenuStage extends Stage {
 
         public LevelsMenu(Table root, ViewTable parent) {
             super(root, parent);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(2, new LoadMenu(root, this));
             //put(3, new NetworkMenu(root, this));
             put(names.length - 1, parent);
@@ -268,7 +268,7 @@ public class MenuStage extends Stage {
 
         public HelpView(Table root, ViewTable parent) {
             super(root, parent);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(0, parent);
             String s = "#f    Игра. ~Тут все просто: нужно ездить на танке и выполнять задания, которые даются перед миссиями. Уничтожая вражеские танчики и пушки вы зарабатываете «монеты», которые можно потратить в мастерской (чем мощнее вражеская техника, тем больше монет вы за ее уничтожение получаете, вот). И еще: в конце каждой миссии вы получаете дополнительный процент к заработанной сумме. Этот процент можно увеличить в мастерской в разделе исследований. ~#f    Мастерская. ~Здесь на заработанные монеты можно модернизировать танк, покупая новое оружие. Но для покупки новых типов оружия надо сначала провести исследования, используя «звёзды», собранные во время игры. ~Учтите, чем больший остаток монет у вас будет после модернизации танка, тем больший процент вы получите в конце следующей миссии. Старайтесь экономить в начале игры, тогда в последующих уровнях вы будете гораздо богаче. ~~В мастерскую можно попасть во время игры вернувшись на базу (желтый квадрат). ~~#f    Сохранение игры. ~После каждого пройденного уровня игра автоматически сохраняется. Игру можно загрузить, выбрав пункт 'Продолжить' или 'Загрузить игру'.  ~~~И, наконец, самое главное: старайтесь играть с интересом, сосредоточившись на игре, чтобы вас при этом ничего не отвлекало. Крайне желательно перед началом игры быть в умиротворенном расположении духа. Или наоборот. Впрочем, это все не обязательно - противник постарается вас развлечь в любом случае!";
             ViewTable table = new ViewTable(null, null);
@@ -289,7 +289,7 @@ public class MenuStage extends Stage {
 
         public LoadMenu(Table root, ViewTable parent) {
             super(root, parent);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(0, parent);
             table = new ViewTable(null, null);
 
@@ -329,7 +329,7 @@ public class MenuStage extends Stage {
 
         public NetworkMenu(Table root, ViewTable parent) {
             super(root, parent);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(1, new ConnectMenu(root, this));
             put(0, new CreateServerMenu(root, this));
             put(names.length - 1, parent);
@@ -343,9 +343,9 @@ public class MenuStage extends Stage {
 
             ConnectMenu(Table root, ViewTable parent) {
                 super(root, parent);
-                setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+                setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
                 Label.LabelStyle labelStyle = new Label.LabelStyle(FontLoader.f24, Color.WHITE);
-                TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle(FontLoader.f24, Color.WHITE, null, null, new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+                TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle(FontLoader.f24, Color.WHITE, null, null, new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
                 add(new Label("IP", labelStyle));
                 add(new TextField("127.0.0.1", textFieldStyle)).fill().row();
                 add(new Label("Port", labelStyle));
@@ -379,7 +379,7 @@ public class MenuStage extends Stage {
         public ViewTable lastView = this;
         public TextButton.TextButtonStyle buttonStyle = new TextButton.TextButtonStyle(
                 null,
-                new TextureRegionDrawable(new Texture("texture/ui/billet.png")),
+                new TextureRegionDrawable(TextureLoader.loadTexture("texture/ui/billet.png")),
                 null,
                 FontLoader.f30);
         public Label.LabelStyle labelStyle = new Label.LabelStyle(FontLoader.f30, Color.WHITE);

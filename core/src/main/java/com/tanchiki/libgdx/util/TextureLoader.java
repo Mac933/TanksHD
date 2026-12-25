@@ -6,11 +6,29 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public class TextureLoader {
 
+    /**
+     * Resolution factor of the HD texture assets compared to the original pixel-art sheets.
+     * Gameplay sizes are expressed in world units, so only texture-pixel-derived values
+     * (such as bullet sprite size) need to be divided by this factor.
+     */
+    public static final float HD_SCALE = 4f;
+
     private static TextureLoader textureLoader = null;
 
     public static TextureLoader getInstance() {
         if (textureLoader == null) textureLoader = new TextureLoader();
         return textureLoader;
+    }
+
+    public static Texture loadTexture(String path) {
+        Texture texture = new Texture(path);
+        applyLinearFilter(texture);
+        return texture;
+    }
+
+    private static void applyLinearFilter(Texture texture) {
+        if (texture != null)
+            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
     }
 
     private Texture bonus;
@@ -69,7 +87,7 @@ public class TextureLoader {
     private TextureRegion[][] er;
     private TextureRegion[][] ep;
 
-    public TextureRegion d = new TextureRegion(new Texture("texture/ui/billet.png"));
+    public TextureRegion d = new TextureRegion(TextureLoader.loadTexture("texture/ui/billet.png"));
     public static AssetManager manager = new AssetManager();
 
     public TextureLoader() {
@@ -101,6 +119,16 @@ public class TextureLoader {
         overlay_corner = manager.get("texture/ui/overlay_corn.png");
         explRed = manager.get("texture/explosion/expl_big_red.png");
         explPlazma = manager.get("texture/explosion/expl_big_plasma.png");
+
+        Texture[] hdTextures = {
+                icons, track, buildings, expl, builds, tank_heavy, tank_light, tank_siege,
+                tank_kamikaze, rings, walls, bullets, terrains, health_red, health_yell,
+                tree, bonus, mines, airplane, spike, cloud, triggers, panel_health,
+                overrlaps, turret, overlay_corner, explRed, explPlazma
+        };
+        for (Texture texture : hdTextures)
+            applyLinearFilter(texture);
+
         split();
     }
 

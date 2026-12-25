@@ -16,6 +16,7 @@ import com.tanchiki.libgdx.model.tanks.TankUser;
 import com.tanchiki.libgdx.model.ui.*;
 import com.tanchiki.libgdx.util.Settings;
 import com.tanchiki.libgdx.util.WeaponData;
+import com.tanchiki.libgdx.util.TextureLoader;
 
 public class PanelStage extends Stage {
     private static PanelStage panelStage = null;
@@ -126,8 +127,8 @@ public class PanelStage extends Stage {
     }
 
     private static class PauseButton extends TextButton {
-        TextureRegionDrawable reg1 = new TextureRegionDrawable(new Texture("texture/ui/black/pause.png"));
-        TextureRegionDrawable reg2 = new TextureRegionDrawable(new Texture("texture/ui/black/pause_h.png"));
+        TextureRegionDrawable reg1 = new TextureRegionDrawable(TextureLoader.loadTexture("texture/ui/black/pause.png"));
+        TextureRegionDrawable reg2 = new TextureRegionDrawable(TextureLoader.loadTexture("texture/ui/black/pause_h.png"));
 
         public PauseButton() {
             super("", new TextButton.TextButtonStyle(null, null, null, new BitmapFont()));

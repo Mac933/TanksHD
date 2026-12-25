@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.DragListener;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.tanchiki.libgdx.model.tanks.TankUser;
 import com.tanchiki.libgdx.stage.GameStage;
+import com.tanchiki.libgdx.util.TextureLoader;
 
 public class JoyStick extends Touchpad {
     private static SpriteDrawable t, t1 = null;
@@ -22,7 +23,7 @@ public class JoyStick extends Touchpad {
     public JoyStick() {
         super(0, new Touchpad.TouchpadStyle());
         setDeadzone(size / 2);
-        Texture texture = new Texture("texture/ui/knob.png");
+        Texture texture = TextureLoader.loadTexture("texture/ui/knob.png");
         Sprite sp1 = new Sprite(texture);
         sp1.setSize(size, size);
         Sprite sp2 = new Sprite(texture);

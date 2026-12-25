@@ -42,7 +42,7 @@ public class PauseStage extends Stage {
 
         public Menu(Table root) {
             super(root);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(3, new MenuStage.HelpView(root, this));
             put(2, new MenuStage.SettingsView(root, this));
             init(names, new Listener() {

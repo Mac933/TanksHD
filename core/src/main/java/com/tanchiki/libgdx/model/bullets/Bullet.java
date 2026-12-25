@@ -56,7 +56,7 @@ public class Bullet extends Actor {
             t[i] = r.get(i);
         }
         s = new Sprite(t[0]);
-        s.setSize(s.getWidth() / 10 * ObjectVariables.size_block, s.getHeight() / 10 * ObjectVariables.size_block);
+        s.setSize(s.getWidth() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block, s.getHeight() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block);
         setSize(s.getWidth(), s.getHeight());
         setPosition(x, y, Align.center);
         pos.set(Math.round(getX(Align.center)), Math.round(getY(Align.center)));

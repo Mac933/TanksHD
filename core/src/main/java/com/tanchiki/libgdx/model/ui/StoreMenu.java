@@ -20,7 +20,7 @@ import com.tanchiki.libgdx.util.TextureLoader;
 import com.tanchiki.libgdx.util.WeaponData;
 
 public class StoreMenu extends Table {
-    NinePatch background = new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4);
+    NinePatch background = new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE));
     final float height = Gdx.graphics.getHeight() / 10f;
     Table context;
     TextureLoader textureLoader = TextureLoader.getInstance();
@@ -1922,7 +1922,7 @@ public class StoreMenu extends Table {
 
     private void addSeparator(TextureRegion region, String name) {
         Table table = new Table();
-        table.setBackground(new TextureRegionDrawable(new Texture("texture/ui/billet.png")));
+        table.setBackground(new TextureRegionDrawable(TextureLoader.loadTexture("texture/ui/billet.png")));
         table.left().add(new Image(region)).pad(3);
         table.left().add(new Label(name, new Label.LabelStyle(FontLoader.f16, Color.WHITE)));
         context.add(table).top().width(width).row();
@@ -2014,7 +2014,7 @@ public class StoreMenu extends Table {
                     context.setVisible(false);
                     StoreMenu.this.info.setVisible(false);
                     //table.setSize(Gdx.graphics.getWidth() / 2f, Gdx.graphics.getHeight() / 2f);
-                    table.setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+                    table.setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
                     MenuStage.ViewTable area = new MenuStage.ViewTable(null, null);
                     area.area(FontLoader.format(inter.getInfo()));
                     ScrollPane scroll = new ScrollPane(area);

@@ -25,7 +25,7 @@ public class AboutStage extends Stage {
     }
 
     Table table = new Table();
-    Texture line = new Texture("texture/ui/horiz_line.png");
+    Texture line = TextureLoader.loadTexture("texture/ui/horiz_line.png");
 
     public AboutStage() {
         table.setSize(getWidth(), getHeight());
@@ -72,7 +72,7 @@ public class AboutStage extends Stage {
 
         public EndGameView() {
             super(null, null);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             put(0, parent);
             MenuStage.ViewTable table = new MenuStage.ViewTable(null, null);
             table.area(FontLoader.format(s));
@@ -96,7 +96,7 @@ public class AboutStage extends Stage {
             super(null, null);
             setSize(Gdx.graphics.getWidth() / 3f, Gdx.graphics.getHeight() / 3f);
             setPosition(Gdx.graphics.getWidth() / 2f, Gdx.graphics.getHeight() / 2f, Align.center);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             int level = GameStage.next_level;
             MapBinReader map = MapsDatabase.getInstance().getMap("map" + level);
             label(map.getName());
@@ -119,7 +119,7 @@ public class AboutStage extends Stage {
             super(null, null);
             setSize(Gdx.graphics.getWidth() / 3f, Gdx.graphics.getHeight() / 3f);
             setPosition(Gdx.graphics.getWidth() / 2f, Gdx.graphics.getHeight() / 2f, Align.center);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             int level = GameStage.next_level;
             MapBinReader map = MapsDatabase.getInstance().getMap("map" + level);
 
@@ -189,7 +189,7 @@ public class AboutStage extends Stage {
             super(null, null);
             setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
             setPosition(Gdx.graphics.getWidth() / 2f, Gdx.graphics.getHeight() / 2f, Align.center);
-            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], 4, 4, 4, 4)));
+            setBackground(new NinePatchDrawable(new NinePatch(TextureLoader.getInstance().getIcons()[0][14], (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE), (int) (4 * TextureLoader.HD_SCALE))));
             label((char) 515 + "   Миссия провалена!");
 
             addSeparator();

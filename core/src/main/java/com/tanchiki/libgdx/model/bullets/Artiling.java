@@ -42,10 +42,10 @@ public class Artiling extends Bullet {
         ball1 = new Sprite(TextureLoader.getInstance().getBullets()[0][21]);
         ball2 = new Sprite(TextureLoader.getInstance().getBullets()[0][20]);
         ball3 = new Sprite(TextureLoader.getInstance().getBullets()[0][19]);
-        ball.setSize(ball.getWidth() / 10 * ObjectVariables.size_block, ball.getHeight() / 10 * ObjectVariables.size_block);
-        ball1.setSize(ball1.getWidth() / 10 * ObjectVariables.size_block, ball1.getHeight() / 10 * ObjectVariables.size_block);
-        ball2.setSize(ball2.getWidth() / 10 * ObjectVariables.size_block, ball2.getHeight() / 10 * ObjectVariables.size_block);
-        ball3.setSize(ball3.getWidth() / 10 * ObjectVariables.size_block, ball3.getHeight() / 10 * ObjectVariables.size_block);
+        ball.setSize(ball.getWidth() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block, ball.getHeight() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block);
+        ball1.setSize(ball1.getWidth() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block, ball1.getHeight() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block);
+        ball2.setSize(ball2.getWidth() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block, ball2.getHeight() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block);
+        ball3.setSize(ball3.getWidth() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block, ball3.getHeight() / (10 * TextureLoader.HD_SCALE) * ObjectVariables.size_block);
     }
 
     @Override
