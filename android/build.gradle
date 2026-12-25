@@ -35,3 +35,11 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation project(':core')
 }
+
+// HD-танки рисуются перед сборкой (только на GitHub Actions)
+def hdTextures = tasks.register('hdTextures', Exec) {
+    onlyIf { System.getenv('CI') != null }
+    workingDir rootDir
+    commandLine 'bash', '-c', 'python3 -m venv /tmp/hd && /tmp/hd/bin/pip install numpy==2.1.3 pillow==11.0.0 opencv-python-headless==4.10.0.84 && /tmp/hd/bin/python tools/gen_tanks.py'
+}
+preBuild.dependsOn hdTextures
