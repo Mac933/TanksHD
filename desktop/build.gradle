@@ -18,7 +18,7 @@ dependencies {
     implementation project(':core')
     implementation fileTree(dir: 'libs', include: '*.jar')
 
-    runtime fileTree(dir: 'libs', include: '*.jar')
-    runtime project(':core')
+    runtimeOnly fileTree(dir: 'libs', include: '*.jar')
+    runtimeOnly project(':core')
     testImplementation group: 'junit', name: 'junit', version: '4.12'
 }

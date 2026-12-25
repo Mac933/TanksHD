@@ -13,5 +13,5 @@ repositories {
 dependencies {
     def fileTree = fileTree(dir: 'libs', include: '*.jar')
     implementation fileTree
-    runtime fileTree
+    runtimeOnly fileTree
 }
